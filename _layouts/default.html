@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header"><a href="{{ '/' | relative_url }}">My Blogs<span>.</span></a><span>Ghi chép cá nhân</span></header>
+    <main>{{ content }}</main>
+    <footer>© {{ 'now' | date: '%Y' }} My Blogs <span>Viết để lưu lại &amp; chia sẻ.</span></footer>
+  </div>
+</body>
+</html>

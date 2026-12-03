@@ -1,0 +1,6 @@
+title: My Blogs
+description: Những ghi chép, ý tưởng và trải nghiệm.
+url: "https://trietlee0910.github.io"
+baseurl: "/my-blogs"
+markdown: kramdown
+permalink: /:year/:month/:day/:title/

@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="intro">
+  <p class="eyebrow">MY BLOGS</p>
+  <h1>Ghi chép &amp; ý tưởng.</h1>
+  <p>Một góc nhỏ để chia sẻ những điều tôi học được trên hành trình của mình.</p>
+</section>
+<section aria-labelledby="posts-heading">
+  <div class="section-heading"><h2 id="posts-heading">Bài viết</h2><span>{{ site.posts.size }} bài</span></div>
+  {% for post in site.posts %}
+  <article class="post-row">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+    <div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}</div>
+    <a class="arrow" href="{{ post.url | relative_url }}" aria-label="Đọc {{ post.title | escape }}">↗</a>
+  </article>
+  {% else %}
+  <p>Chưa có bài viết nào. Hẹn gặp bạn ở bài viết đầu tiên.</p>
+  {% endfor %}
+</section>
