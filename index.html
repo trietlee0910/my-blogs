@@ -20,8 +20,8 @@ title: Giới thiệu
   <div class="interest-row"><h3>AI, Agent &amp; Harness</h3><p>AI agent hoạt động thế nào, và cần gì để chúng làm việc đáng tin cậy hơn?</p></div>
 </section>
 <section class="journal" aria-labelledby="posts-heading">
-  <div class="section-heading"><h2 id="posts-heading">Bài viết</h2><span>Ghi chép mới</span></div>
-  {% for post in site.posts %}
-  <article class="post-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time><div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}{% if post.topic %}<span class="post-topic">{{ post.topic | escape }}</span>{% endif %}</div></article>
+  <div class="section-heading"><h2 id="posts-heading">Bài viết</h2><a class="see-all" href="{{ '/posts/' | relative_url }}">Xem tất cả <span aria-hidden="true">→</span></a></div>
+  {% for post in site.posts limit:3 %}
+    {% include post-row.html post=post %}
   {% else %}<p class="empty">Những bài viết đầu tiên đang được chuẩn bị.</p>{% endfor %}
 </section>
