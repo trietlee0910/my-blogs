@@ -22,6 +22,6 @@ title: Giới thiệu
 <section class="journal" aria-labelledby="posts-heading">
   <div class="section-heading"><h2 id="posts-heading">Bài viết</h2><span>Ghi chép mới</span></div>
   {% for post in site.posts %}
-  <article class="post-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time><div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}</div></article>
+  <article class="post-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time><div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}{% if post.topic %}<span class="post-topic">{{ post.topic | escape }}</span>{% endif %}</div></article>
   {% else %}<p class="empty">Những bài viết đầu tiên đang được chuẩn bị.</p>{% endfor %}
 </section>
