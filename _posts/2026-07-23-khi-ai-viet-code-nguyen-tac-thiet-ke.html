@@ -1,0 +1,50 @@
+---
+layout: post
+lang: vi
+title: "Khi AI viết code, những nguyên tắc thiết kế phần mềm còn cần thiết không?"
+date: 2026-07-23
+description: "Một câu hỏi mở về SOLID, design pattern và architecture trong thời đại AI coding."
+---
+<p>Hồi mới đi làm, tôi từng được nhắc khá nhiều về việc một file không nên ôm quá nhiều trách nhiệm. Một class làm quá nhiều thứ cũng vậy. Rồi đến SOLID, design pattern, Clean Architecture, Onion Architecture… Mỗi thứ cho tôi thêm một cách nhìn về việc tổ chức phần mềm.</p>
+<p>Có những lúc, sau khi tách một đoạn code ra đúng chỗ, tôi thấy nhẹ người thật. Sửa một chức năng không còn phải nín thở xem chức năng khác có hỏng theo không.</p>
+<p>Nhưng cũng có lúc tôi mở một project, chỉ muốn tìm xem giá đơn hàng được tính ở đâu, rồi lần lượt đi qua controller, handler, use case, service, factory… Đến khi tìm được phép tính, tôi đã quên mất câu hỏi ban đầu.</p>
+<p>Gần đây, khi làm việc với AI coding agent, tôi lại nghĩ đến chuyện này.</p>
+<p><strong>Nếu người đọc và sửa phần lớn code trong tương lai là AI, cách chúng ta tổ chức code có cần thay đổi không?</strong></p>
+<h2>Một file lớn có còn đáng sợ?</h2>
+<p>Ngày trước, thấy một file vài nghìn dòng, phản ứng đầu tiên của tôi thường là: “Chắc phải tách ra thôi.”</p>
+<p>Bây giờ, tôi tò mò không biết AI agent sẽ nghĩ gì. À, nói chính xác hơn: nó sẽ <em>làm việc</em> với file đó thế nào.</p>
+<p>Giả sử toàn bộ luồng xử lý đơn hàng nằm trong một file. Nhận request, kiểm tra dữ liệu, tính giá, áp dụng giảm giá, lưu đơn và gửi thông báo đều ở đó.</p>
+<p>Khi cần sửa một quy tắc tính giá, agent có thể tìm trong một file và thấy những phần nằm gần nhau. Không cần chạy qua năm tầng abstraction chỉ để biết con số cuối cùng được cộng trừ ở đâu.</p>
+<p>Nghe cũng tiện.</p>
+<p>Nhưng nếu file ấy có nhiều nhánh xử lý, nhiều biến trạng thái được sửa ở nhiều nơi, việc nhìn thấy mọi thứ chưa chắc đã giúp agent hiểu hết mọi thứ. Nó có thể sửa đúng chỗ tôi yêu cầu và vô tình làm sai một quy tắc ở nhánh khác.</p>
+<p>Vậy ta tách file ra?</p>
+<p>Có thể. Nhưng tách đến đâu? Nếu một thay đổi nhỏ buộc agent phải mở mười file, lần theo một chuỗi interface và adapter, liệu cách đó có tốt hơn không?</p>
+<p>Tôi chưa có câu trả lời. Tôi chỉ thấy rằng câu “god file là xấu” có lẽ chưa đủ để trả lời câu hỏi “AI agent làm việc hiệu quả nhất với cấu trúc nào”.</p>
+<h2>SOLID có còn đúng không?</h2>
+<p>Tôi không nghĩ AI xuất hiện thì SOLID bỗng trở nên vô dụng.</p>
+<p>Ví dụ, một thành phần có trách nhiệm rõ ràng vẫn giúp chúng ta — và có thể cả agent — dễ biết nên tìm và sửa ở đâu. Việc giảm phụ thuộc giữa các phần cũng vẫn có ích khi một thay đổi không nên kéo theo hàng loạt thay đổi khác.</p>
+<p>Nhưng cách chúng ta <em>áp dụng</em> những nguyên lý đó thì sao?</p>
+<p>Trước đây, tạo thêm interface, class hay một tầng abstraction là công việc phải tự tay làm. Nay chỉ cần yêu cầu, AI có thể tạo ra cả một bộ khung rất nhanh. Một service có interface, implementation, factory và test? Vài phút sau, mọi thứ đã nằm trong project.</p>
+<p>Vấn đề là: chúng ta cần chúng thật, hay chỉ vì tạo ra chúng quá dễ?</p>
+<p>Tôi từng thấy những đoạn code được chia thành rất nhiều lớp, mỗi lớp trông đều có vẻ đúng nguyên tắc. Nhưng khi cần hiểu một chức năng, tôi phải ghép các mảnh đó lại trong đầu. Không biết AI agent có thấy nhẹ nhàng hơn tôi không.</p>
+<p>Có thể nó làm việc rất tốt với cấu trúc ấy. Cũng có thể nó phải tốn thêm thời gian và ngữ cảnh để tìm ra điều mà một hàm đơn giản đã có thể nói rõ. <strong>Tôi muốn kiểm tra điều này, thay vì đoán.</strong></p>
+<h2>Còn design pattern và architecture?</h2>
+<p>Tôi có câu hỏi tương tự với design pattern.</p>
+<p>Một pattern thường cho chúng ta một cách giải quyết quen thuộc với một loại vấn đề. Nhưng khi AI có thể đọc một codebase lớn, tìm các điểm liên quan và tạo ra thay đổi trên nhiều file, liệu những cách tổ chức quen thuộc đó còn mang lại cùng một giá trị?</p>
+<p>Chẳng hạn, một Strategy pattern có thể giúp thay đổi thuật toán một cách rõ ràng. Nhưng nếu hiện tại chỉ có một cách xử lý và chưa biết có cách thứ hai hay không, việc tạo sẵn interface và nhiều lớp bao quanh có thực sự giúp ích? Hay đó là thêm vài nơi agent cần đọc trước khi sửa?</p>
+<p>Với architecture cũng vậy. Clean Architecture hay Onion Architecture có thể giúp tạo ranh giới giữa nghiệp vụ và các phụ thuộc bên ngoài. Tôi không có ý phủ nhận điều đó. Tôi chỉ muốn hỏi: <strong>với một hệ thống cụ thể, số tầng và ranh giới đang có giúp agent hiểu vấn đề hơn, hay khiến một thay đổi đơn giản phải đi qua nhiều nơi hơn?</strong></p>
+<p>Câu trả lời có lẽ sẽ khác nhau giữa một ứng dụng nhỏ và một hệ thống đã vận hành nhiều năm. Tôi cũng chưa muốn chọn phe “cứ đơn giản là tốt” hay “càng đúng bài càng bền”. Tôi muốn xem chuyện gì xảy ra khi đem chúng ra thử.</p>
+<h2>Vibe coding thay đổi điều gì?</h2>
+<p>Vibe coding khiến việc tạo ra một ứng dụng trở nên dễ bắt đầu hơn rất nhiều. Ta mô tả điều mình muốn, AI viết code, ta xem kết quả rồi tiếp tục yêu cầu chỉnh sửa.</p>
+<p>Nhưng khi ứng dụng đã chạy, câu chuyện chưa kết thúc. Một ngày nào đó, ta sẽ muốn thêm chức năng, thay một quy tắc cũ hoặc tìm lý do vì sao một thứ từng chạy tốt bỗng không còn hoạt động.</p>
+<p>Lúc đó, dù người sửa là developer hay AI agent, cấu trúc của những gì đã được tạo ra vẫn có thể tạo ra khác biệt.</p>
+<p>Điều làm tôi tò mò là: <strong>khác biệt ấy giống với những gì chúng ta từng được dạy đến mức nào?</strong></p>
+<p>Có thể các nguyên lý cũ vẫn hữu ích, chỉ cần áp dụng bớt máy móc. Có thể AI làm việc tốt với những cấu trúc mà con người thấy khó chịu. Hoặc cũng có thể chúng ta sẽ cần một cách tổ chức khác, phù hợp với việc người và agent cùng làm việc trên một codebase.</p>
+<h2>Tôi muốn tìm câu trả lời như thế nào?</h2>
+<p>Tôi dự định dành một chuỗi bài để thử những câu hỏi này.</p>
+<p>Bắt đầu có lẽ sẽ là ví dụ god file: cùng một chức năng, một phiên bản đặt logic tập trung hơn, một phiên bản chia theo trách nhiệm. Sau đó đưa cho cùng một AI agent những yêu cầu giống nhau: sửa lỗi, thêm tính năng, thay đổi một quy tắc.</p>
+<p>Tôi muốn xem agent có tìm đúng chỗ không, có bỏ sót gì không, mất bao nhiêu thời gian để hoàn thành và kết quả sau khi sửa có còn chạy đúng không. Quan trọng hơn, tôi muốn thử nhiều lần và với nhiều loại thay đổi, vì một tác vụ chạy tốt chưa nói lên nhiều điều.</p>
+<p>Nếu kết quả cho thấy cách chia nhỏ quen thuộc vẫn tốt hơn, tôi sẽ ghi nhận điều đó. Nếu một file lớn lại giúp agent hoàn thành một số việc dễ hơn, tôi cũng muốn biết <em>vì sao</em> — và đến mức nào thì lợi thế ấy biến mất.</p>
+<p>Tôi không định đi tìm một công thức mới để thay thế toàn bộ những gì đã học. Tôi chỉ muốn biết, khi có thêm AI ngồi cạnh mình để viết và sửa code, liệu có những thói quen nào chúng ta nên nhìn lại.</p>
+<p>Biết đâu sau vài bài thử nghiệm, tôi sẽ quay lại với kết luận cũ: “Đúng là phải tách file ra thật.”</p>
+<p>Cũng có thể lúc đó AI sẽ là người nhắc tôi.</p>

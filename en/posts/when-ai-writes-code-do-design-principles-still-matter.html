@@ -1,0 +1,51 @@
+---
+layout: post
+lang: en
+title: "When AI writes code, do software design principles still matter?"
+date: 2026-07-23
+description: "An open question about SOLID, design patterns, and architecture in the age of AI coding."
+permalink: /en/posts/when-ai-writes-code-do-design-principles-still-matter/
+---
+<p>Early in my career, I was often told that a file shouldn't take on too many responsibilities. The same went for a class that tried to do everything. Then came SOLID, design patterns, Clean Architecture, Onion Architecture… Each gave me another way to think about organizing software.</p>
+<p>Sometimes, moving a piece of code to the right place really was a relief. I could change one feature without holding my breath to see whether another one broke.</p>
+<p>Other times, I'd open a project just to find out where an order total was calculated, then follow the trail through a controller, handler, use case, service, factory… By the time I found the calculation, I'd forgotten what I was looking for.</p>
+<p>Working with AI coding agents lately has brought that question back.</p>
+<p><strong>If AI ends up reading and changing much of our code, will we need to organize it differently?</strong></p>
+<h2>Is a big file still scary?</h2>
+<p>When I used to see a file with a few thousand lines, my first thought was usually: “We should probably split this up.”</p>
+<p>Now I'm curious what an AI agent would think. Or, more accurately, how it would <em>work</em> with that file.</p>
+<p>Imagine the entire order flow lives in one file: receiving requests, validating data, calculating prices, applying discounts, saving orders, and sending notifications.</p>
+<p>When asked to change a pricing rule, the agent can search one file and see related pieces close together. No need to travel through five layers of abstraction just to find out where the final number comes from.</p>
+<p>Sounds convenient.</p>
+<p>But if that file has many branches and state changes scattered throughout, seeing everything doesn't necessarily mean understanding everything. The agent might make the requested change and accidentally break a rule in another branch.</p>
+<p>So we split the file?</p>
+<p>Maybe. But how far? If a small change makes the agent open ten files and follow a chain of interfaces and adapters, is that any better?</p>
+<p>I don't know yet. I just don't think “god files are bad” is quite enough to answer “what structure helps an AI agent work best?”</p>
+<h2>Is SOLID still right?</h2>
+<p>I don't think SOLID suddenly became useless when AI showed up.</p>
+<p>A component with a clear responsibility can still help us — and perhaps the agent — find the right place to make a change. Reducing dependencies can still help prevent one change from pulling a dozen others along with it.</p>
+<p>But what about how we <em>apply</em> those principles?</p>
+<p>Adding an interface, a class, or another layer of abstraction used to be work we had to do ourselves. Now we can ask AI to create a whole structure in no time. A service with an interface, implementation, factory, and tests? A few minutes later, it's all in the project.</p>
+<p>The question is: did we actually need it, or was it just easy to create?</p>
+<p>I've seen code split into many layers, each of which seemed to follow the rules. But whenever I needed to understand a feature, I had to piece it all back together in my head. I wonder whether an AI agent finds that any easier.</p>
+<p>Maybe it works beautifully with that structure. Or maybe it spends extra time and context finding something a simple function could have made clear. <strong>I'd like to test that instead of guessing.</strong></p>
+<h2>What about design patterns and architecture?</h2>
+<p>I have the same question about design patterns.</p>
+<p>A pattern gives us a familiar way to solve a particular kind of problem. But if AI can read a large codebase, find relevant parts, and make changes across files, do those familiar structures still offer the same value?</p>
+<p>A Strategy pattern, for example, can make it clear how to swap an algorithm. But if there's only one approach today and we don't know whether we'll ever need another, do the interface and surrounding classes really help? Or are they just more places for the agent to read before making a change?</p>
+<p>The same question applies to architecture. Clean Architecture and Onion Architecture can create useful boundaries between business logic and external dependencies. I'm not disputing that. I just want to ask: <strong>in a particular system, do those layers and boundaries help an agent understand the problem, or make a simple change travel through more places?</strong></p>
+<p>The answer will probably differ between a small app and a system that's been running for years. I'm not ready to join either the “simpler is always better” camp or the “more layers make it last” camp. I'd rather see what happens when we try.</p>
+<h2>What does vibe coding change?</h2>
+<p>Vibe coding makes it much easier to get an application started. We describe what we want, AI writes the code, we look at the result, and then we ask for changes.</p>
+<p>But the story doesn't end when the app runs. Sooner or later, we'll want to add a feature, change an old rule, or find out why something that used to work suddenly doesn't.</p>
+<p>At that point, whether the person making the change is a developer or an AI agent, the structure of what was created may still make a difference.</p>
+<p>What I'm curious about is this: <strong>how much will that difference resemble what we were taught?</strong></p>
+<p>Perhaps the old principles are still useful, as long as we apply them less mechanically. Perhaps AI works well with structures humans find uncomfortable. Or perhaps we'll need a different way of organizing things for people and agents working in the same codebase.</p>
+<h2>How do I plan to find out?</h2>
+<p>I'd like to explore these questions in a series of posts.</p>
+<p>I'll probably start with the god file example: the same feature, with one version keeping more logic together and another divided by responsibility. Then I'll give the same AI agent the same requests for each: fix a bug, add a feature, change a rule.</p>
+<p>I want to see whether the agent finds the right place, misses anything, how long it takes, and whether the result still works. More importantly, I'd like to try multiple runs and different kinds of changes. One successful task doesn't tell us much.</p>
+<p>If the results show that the familiar, more modular approach still works better, I'll take note. If a large file makes some tasks easier for the agent, I'd also like to know <em>why</em> — and where that advantage starts to disappear.</p>
+<p>I'm not looking for a new formula to replace everything I've learned. I just want to know whether, with AI sitting beside us writing and changing code, some of our habits deserve another look.</p>
+<p>Maybe after a few experiments I'll come back to the old conclusion: “Yes, we really should split that file.”</p>
+<p>And maybe AI will be the one reminding me.</p>
