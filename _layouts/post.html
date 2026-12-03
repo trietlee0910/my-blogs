@@ -2,7 +2,7 @@
 layout: default
 ---
 <article class="post">
-  <a class="back" href="{{ '/' | relative_url }}">← Tất cả bài viết</a>
+  <a class="back" href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}← All posts{% else %}← Tất cả bài viết{% endif %}</a>
   <header><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}</header>
   <div class="prose">{{ content }}</div>
 </article>

@@ -1,20 +1,27 @@
 ---
 layout: default
+lang: vi
+title: Giới thiệu
 ---
 <section class="intro">
-  <p class="eyebrow">MY BLOGS</p>
-  <h1>Ghi chép &amp; ý tưởng.</h1>
-  <p>Một góc nhỏ để chia sẻ những điều tôi học được trên hành trình của mình.</p>
+  <p class="greeting">Xin chào, tôi là</p>
+  <h1>Lê Văn Triết<span>.</span></h1>
+  <p class="nickname">Bạn có thể gọi tôi là Lee.</p>
+  <p class="intro-copy">Tôi tìm hiểu về kiến trúc hệ thống, AI agent và những thứ giúp chúng hoạt động.</p>
+  <a class="contact" href="mailto:trietlee0910@gmail.com">trietlee0910@gmail.com <span aria-hidden="true">↗</span></a>
 </section>
-<section aria-labelledby="posts-heading">
-  <div class="section-heading"><h2 id="posts-heading">Bài viết</h2><span>{{ site.posts.size }} bài</span></div>
+<section class="vision" aria-labelledby="vision-heading">
+  <h2 id="vision-heading">Vì sao có trang này?</h2>
+  <div><blockquote>“Tôi viết ở đây để ghi lại những gì mình học được, đặt thêm câu hỏi và thử biến vài ý tưởng thành thứ gì đó có ích.”</blockquote><p>Nếu bạn cũng tò mò về những chủ đề này, hy vọng bạn sẽ tìm thấy điều gì đó thú vị ở đây.</p></div>
+</section>
+<section class="interests" aria-labelledby="interests-heading">
+  <div class="section-heading"><h2 id="interests-heading">Định hướng nghiên cứu</h2><span>Những chủ đề tôi theo đuổi</span></div>
+  <div class="interest-row"><h3>System Architecture</h3><p>Khi AI ngày càng đảm nhận công việc lập trình, các nguyên lý, mẫu thiết kế và kiến trúc hệ thống còn phù hợp như thế nào trong hiện tại và tương lai?</p></div>
+  <div class="interest-row"><h3>AI, Agent &amp; Harness</h3><p>AI agent hoạt động thế nào, và cần gì để chúng làm việc đáng tin cậy hơn?</p></div>
+</section>
+<section class="journal" aria-labelledby="posts-heading">
+  <div class="section-heading"><h2 id="posts-heading">Bài viết</h2><span>Ghi chép mới</span></div>
   {% for post in site.posts %}
-  <article class="post-row">
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
-    <div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}</div>
-    <a class="arrow" href="{{ post.url | relative_url }}" aria-label="Đọc {{ post.title | escape }}">↗</a>
-  </article>
-  {% else %}
-  <p>Chưa có bài viết nào. Hẹn gặp bạn ở bài viết đầu tiên.</p>
-  {% endfor %}
+  <article class="post-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time><div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}</div></article>
+  {% else %}<p class="empty">Những bài viết đầu tiên đang được chuẩn bị.</p>{% endfor %}
 </section>

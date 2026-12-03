@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="{{ page.lang | default: 'vi' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,9 +9,14 @@
 </head>
 <body>
   <div class="shell">
-    <header class="site-header"><a href="{{ '/' | relative_url }}">My Blogs<span>.</span></a><span>Ghi chép cá nhân</span></header>
+    <header class="site-header">
+      <a class="brand" href="{{ '/' | relative_url }}">Lê Văn Triết<span>.</span></a>
+      <nav class="languages" aria-label="{% if page.lang == 'en' %}Language{% else %}Ngôn ngữ{% endif %}">
+        <a href="{{ '/' | relative_url }}" lang="vi" {% if page.lang != 'en' %}aria-current="page"{% endif %}>VI</a><span aria-hidden="true">/</span><a href="{{ '/en/' | relative_url }}" lang="en" {% if page.lang == 'en' %}aria-current="page"{% endif %}>EN</a>
+      </nav>
+    </header>
     <main>{{ content }}</main>
-    <footer>© {{ 'now' | date: '%Y' }} My Blogs <span>Viết để lưu lại &amp; chia sẻ.</span></footer>
+    <footer><span>© {{ 'now' | date: '%Y' }} Lê Văn Triết</span><a href="mailto:trietlee0910@gmail.com">{% if page.lang == 'en' %}Get in touch{% else %}Liên hệ{% endif %}</a></footer>
   </div>
 </body>
 </html>
