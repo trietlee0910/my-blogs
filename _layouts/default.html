@@ -11,9 +11,12 @@
   <div class="shell">
     <header class="site-header">
       <a class="brand" href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}Notes &amp; ideas{% else %}Ghi chép &amp; ý tưởng{% endif %}<span>.</span></a>
+      <div class="header-links">
+      <a class="github-link" href="https://github.com/trietlee0910">GitHub</a>
       <nav class="languages" aria-label="{% if page.lang == 'en' %}Language{% else %}Ngôn ngữ{% endif %}">
         <a href="{{ '/' | relative_url }}" lang="vi" {% if page.lang != 'en' %}aria-current="page"{% endif %}>VI</a><span aria-hidden="true">/</span><a href="{{ '/en/' | relative_url }}" lang="en" {% if page.lang == 'en' %}aria-current="page"{% endif %}>EN</a>
       </nav>
+      </div>
     </header>
     <main>{{ content }}</main>
     <footer><span>© {{ 'now' | date: '%Y' }} Lê Văn Triết</span><a href="mailto:trietlee0910@gmail.com">{% if page.lang == 'en' %}Get in touch{% else %}Liên hệ{% endif %}</a></footer>
